@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Local data and artifacts
+data/
+outputs/
+dani_gan_eredmenyek/
+*.pth
+*.pt
+*.tar.gz
+*.zip
+
+# Keep showcase assets and notebook
+!assets/
+!assets/*.png
+!assets/*.gif
+!Generative_Adversarial_Network.ipynb

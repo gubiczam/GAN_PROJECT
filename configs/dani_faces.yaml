@@ -1,0 +1,15 @@
+project_name: dani-face-dcgan
+data_root: dani_pics
+output_dir: outputs/face_dcgan
+image_size: 64
+latent_dim: 100
+batch_size: 16
+epochs: 300
+lr: 0.0002
+beta1: 0.5
+beta2: 0.999
+sample_every: 25
+checkpoint_every: 100
+seed: 42
+num_workers: 0
+device: auto
