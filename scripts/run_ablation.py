@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+                      
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
-
-from gan_project.train import TrainConfig, train
 
 
 def parse_args() -> argparse.Namespace:
@@ -59,6 +57,8 @@ def _to_markdown(summary_rows: list[dict[str, str]], output_md: Path) -> None:
 
 
 def main() -> None:
+    from gan_project.train import TrainConfig, train
+
     args = parse_args()
     base_output = Path(args.base_output)
     base_output.mkdir(parents=True, exist_ok=True)

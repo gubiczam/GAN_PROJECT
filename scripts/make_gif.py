@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+                      
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,6 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from gan_project.make_gif import build_training_gif
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Create a training evolution GIF from sample PNG files.")
@@ -22,6 +20,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    from gan_project.make_gif import build_training_gif
+
     args = parse_args()
     out = build_training_gif(args.samples_dir, args.output, fps=args.fps)
     print(f"Saved: {out}")

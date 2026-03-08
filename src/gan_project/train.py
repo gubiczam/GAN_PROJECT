@@ -76,7 +76,7 @@ def _init_feature_extractor(config: TrainConfig, device: torch.device) -> Incept
 
     try:
         return InceptionFeatureExtractor(device=device)
-    except Exception as first_exc:  # pragma: no cover - environment dependent
+    except Exception as first_exc:                                            
         if device.type != "cpu":
             try:
                 print("Retrying FID/KID feature extractor on CPU.")

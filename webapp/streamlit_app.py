@@ -321,7 +321,7 @@ def save_uploaded_images(uploaded_files: list[object], target_root: Path) -> Pat
         suffix = Path(file_name).suffix.lower() or ".jpg"
         out_name = f"{idx:05d}{suffix}"
         out_path = class_dir / out_name
-        out_path.write_bytes(file.getbuffer())  # type: ignore[union-attr]
+        out_path.write_bytes(file.getbuffer())                            
     find_images.clear()
     class_distribution.clear()
     return dataset_root
@@ -371,7 +371,7 @@ def preview_uploaded_grid(uploaded_files: list[object], max_items: int = 8, colu
     cols = st.columns(columns)
     for idx, file in enumerate(preview):
         name = Path(getattr(file, "name", f"image_{idx+1}.jpg")).name
-        cols[idx % columns].image(file.getvalue(), caption=name, width="stretch")  # type: ignore[union-attr]
+        cols[idx % columns].image(file.getvalue(), caption=name, width="stretch")                            
 
 
 def dataset_card(dataset_info: dict[str, str]) -> None:
@@ -523,7 +523,7 @@ def training_timeline(
     timeline = st.status("Pipeline started", expanded=True)
     timeline.write("1/4 Input validation")
 
-    # Optional mini-train flow for uploaded images.
+                                                   
     if source_mode == "Upload images" and run_mode == "Mini training on uploaded images":
         if len(uploaded_files) < 8:
             raise RuntimeError("Mini tanításhoz legalább 8 feltöltött képre van szükség.")
@@ -946,11 +946,11 @@ Loss: BCEWithLogitsLoss""",
         st.markdown("### Tanítás egy epochban")
         st.code(
             """for real_batch in dataloader:
-    # 1) Train D on real + fake
+    (1) Train D on real + fake
     d_loss = BCEWithLogitsLoss(D(real), real_label) + BCEWithLogitsLoss(D(G(z).detach()), fake_label)
     d_loss.backward(); opt_d.step()
 
-    # 2) Train G to fool D
+    (2) Train G to fool D
     g_loss = BCEWithLogitsLoss(D(G(z2)), real_label)
     g_loss.backward(); opt_g.step()""",
             language="python",
@@ -991,13 +991,13 @@ Loss: BCEWithLogitsLoss""",
             """
         )
         st.code(
-            """# 1) Adat előkészítés
+            """1) Adat előkészítés
 python3 scripts/prepare_faces.py --input-root dani_pics --output-root data/processed_faces --augment-copies 1
 
-# 2) Tanítás
+2) Tanítás
 python3 scripts/train.py --data-root data/processed_faces --output-dir outputs/face_dcgan --epochs 300 --batch-size 16
 
-# 3) Web demo
+3) Web demo
 streamlit run webapp/streamlit_app.py --server.port 8515""",
             language="bash",
         )
@@ -1193,7 +1193,7 @@ def show_run_analytics(run_dir: Path, history: pd.DataFrame, run_options: list[s
             run_df = run_summary_dataframe(selected)
             if not run_df.empty:
                 radar = go.Figure()
-                # Normalize to [0,1] (for FID/KID/loss lower is better -> invert)
+                                                                                 
                 for _, row in run_df.iterrows():
                     vals = np.array(
                         [

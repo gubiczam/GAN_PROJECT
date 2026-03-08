@@ -1,4 +1,3 @@
-# Python
 __pycache__/
 *.py[cod]
 *.so
@@ -11,13 +10,10 @@ htmlcov/
 venv/
 .streamlit/secrets.toml
 
-# Jupyter
 .ipynb_checkpoints/
 
-# macOS
 .DS_Store
 
-# Local data and artifacts
 data/
 outputs/
 dani_gan_eredmenyek/
@@ -26,7 +22,6 @@ dani_gan_eredmenyek/
 *.tar.gz
 *.zip
 
-# Keep showcase assets and notebook
 !assets/
 !assets/*.png
 !assets/*.gif

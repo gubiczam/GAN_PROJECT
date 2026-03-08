@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+                      
 from __future__ import annotations
 
 import argparse
@@ -9,8 +9,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
-
-from gan_project.preprocess import prepare_faces_dataset
 
 
 def parse_args() -> argparse.Namespace:
@@ -25,6 +23,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    from gan_project.preprocess import prepare_faces_dataset
+
     args = parse_args()
     stats = prepare_faces_dataset(
         input_root=args.input_root,

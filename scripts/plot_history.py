@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+                      
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,6 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from gan_project.viz import plot_history
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Plot training losses and FID/KID from history.csv.")
@@ -21,6 +19,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    from gan_project.viz import plot_history
+
     args = parse_args()
     out = plot_history(args.history, args.output)
     print(f"Saved: {out}")
