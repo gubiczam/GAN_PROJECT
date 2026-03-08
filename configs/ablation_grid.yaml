@@ -1,0 +1,17 @@
+runs:
+  - name: baseline
+    latent_dim: 100
+    batch_size: 16
+    lr: 0.0002
+  - name: latent128
+    latent_dim: 128
+    batch_size: 16
+    lr: 0.0002
+  - name: batch8
+    latent_dim: 100
+    batch_size: 8
+    lr: 0.0002
+  - name: lr1e-4
+    latent_dim: 100
+    batch_size: 16
+    lr: 0.0001

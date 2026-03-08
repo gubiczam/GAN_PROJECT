@@ -28,6 +28,6 @@
 
 ## 5) Plusz pontok (ha van ido)
 
-- WandB vagy TensorBoard logolas.
-- FID/IS metrika.
-- Kisebb Streamlit demo generator.
+- Ablacios osszehasonlitas (`scripts/run_ablation.py`) es summary tabla.
+- FID/KID trend plot (`scripts/plot_history.py`).
+- Latens interpolacios GIF (`scripts/latent_walk.py`).

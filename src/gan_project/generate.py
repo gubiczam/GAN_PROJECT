@@ -10,8 +10,8 @@ from gan_project.utils import seed_everything, select_device
 
 
 def generate_grid(
-    weights_path: str,
-    output_path: str,
+    weights_path: str | Path,
+    output_path: str | Path,
     latent_dim: int = 100,
     num_images: int = 16,
     seed: int = 42,
@@ -20,8 +20,8 @@ def generate_grid(
 ) -> Path:
     seed_everything(seed)
     model_path = Path(weights_path)
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_file = Path(output_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     runtime_device = select_device(device)
 
     if not model_path.exists():
@@ -41,5 +41,5 @@ def generate_grid(
         generated = generator(z).detach().cpu()
 
     grid = torchvision.utils.make_grid(generated, nrow=nrow, normalize=True)
-    torchvision.utils.save_image(grid, output_path)
-    return output_path
+    torchvision.utils.save_image(grid, output_file)
+    return output_file

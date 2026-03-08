@@ -56,7 +56,6 @@ class Discriminator(nn.Module):
             nn.LeakyReLU(0.2, inplace=True),
             nn.Flatten(),
             nn.Linear(512 * 4 * 4, 1),
-            nn.Sigmoid(),
         )
 
     def forward(self, img: torch.Tensor) -> torch.Tensor:

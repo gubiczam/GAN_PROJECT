@@ -1,5 +1,5 @@
 project_name: dani-face-dcgan
-data_root: dani_pics
+data_root: data/processed_faces
 output_dir: outputs/face_dcgan
 image_size: 64
 latent_dim: 100
@@ -10,6 +10,20 @@ beta1: 0.5
 beta2: 0.999
 sample_every: 25
 checkpoint_every: 100
+eval_every: 25
+eval_num_images: 256
+eval_batch_size: 32
+metrics_enabled: true
+strict_metrics: false
 seed: 42
 num_workers: 0
 device: auto
+label_smoothing: 0.9
+label_noise: 0.0
+fake_label_value: 0.0
+d_weight_decay: 0.00001
+g_weight_decay: 0.000001
+grad_clip_norm: 0.0
+instance_noise_std: 0.02
+hflip_prob: 0.5
+color_jitter_strength: 0.05

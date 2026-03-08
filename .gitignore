@@ -9,6 +9,7 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+.streamlit/secrets.toml
 
 # Jupyter
 .ipynb_checkpoints/
